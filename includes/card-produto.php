@@ -29,7 +29,7 @@ $disponivel = $produto['estoque'] > 0;
       <strong class="text-warning fs-5"><?= formatar_preco($produto['preco']) ?></strong>
 
       <?php if ($disponivel): ?>
-        <form action="<?= BASE_URL ?>carrinho_acao.php" method="post">
+        <form action="<?= BASE_URL ?>carrinho_acao.php" method="post" data-carrinho>
           <input type="hidden" name="acao" value="adicionar" />
           <input type="hidden" name="produto" value="<?= e($produto['id']) ?>" />
           <input type="hidden" name="quantidade" value="1" />

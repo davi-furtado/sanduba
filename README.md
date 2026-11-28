@@ -13,7 +13,7 @@ Site para a lanchonete fictícia **Sanduba Lanches**. Feito com HTML, CSS, JavaS
 
 - Páginas em PHP com os dados do negócio (nome, slogan, contato) em variáveis, definidas em `config/config.php`.
 - Cardápio dinâmico: os produtos ficam em um array (`data/produtos.php`) e são exibidos em cards com `foreach`. Um `if/else` mostra o badge **Em estoque** (verde) ou **Esgotado** (vermelho).
-- Carrinho de compras guardado na sessão: adicionar, alterar quantidade, remover e esvaziar.
+- Carrinho de compras guardado na sessão do servidor: adicionar, alterar quantidade, remover e esvaziar. Com JavaScript (`js/carrinho.js`, usando `fetch`), a tela atualiza sem recarregar a página; sem JavaScript, os formulários continuam funcionando normalmente.
 - Formulário de pedido (método POST) com validação no servidor, mensagens de erro/sucesso e exibição dos dados recebidos. Recebimento por **retirada no local** ou **entrega** (o endereço só é exigido na entrega).
 
 ## Estrutura

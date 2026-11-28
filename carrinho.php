@@ -41,11 +41,11 @@ require __DIR__ . '/includes/cabecalho.php';
                 <tbody>
                   <?php foreach ($itens as $item): ?>
                     <?php $produto = $item['produto']; ?>
-                    <tr>
+                    <tr data-produto="<?= e($produto['id']) ?>">
                       <td><?= e($produto['nome']) ?></td>
                       <td class="text-end"><?= formatar_preco($produto['preco']) ?></td>
                       <td>
-                        <form action="carrinho_acao.php" method="post" class="d-flex gap-2">
+                        <form action="carrinho_acao.php" method="post" class="d-flex gap-2" data-carrinho>
                           <input type="hidden" name="acao" value="atualizar" />
                           <input type="hidden" name="voltar" value="carrinho.php" />
                           <input type="hidden" name="produto" value="<?= e($produto['id']) ?>" />
@@ -53,19 +53,20 @@ require __DIR__ . '/includes/cabecalho.php';
                             type="number"
                             name="quantidade"
                             class="form-control form-control-sm"
+                            data-quantidade
                             min="1"
                             max="<?= quantidade_permitida($produto) ?>"
                             value="<?= $item['quantidade'] ?>"
                             aria-label="Quantidade de <?= e($produto['nome']) ?>"
                           />
-                          <button type="submit" class="btn btn-sm btn-outline-warning">
+                          <button type="submit" class="btn btn-sm btn-outline-warning" data-atualizar>
                             Atualizar
                           </button>
                         </form>
                       </td>
-                      <td class="text-end fw-bold"><?= formatar_preco($item['subtotal']) ?></td>
+                      <td class="text-end fw-bold" data-subtotal><?= formatar_preco($item['subtotal']) ?></td>
                       <td class="text-end">
-                        <form action="carrinho_acao.php" method="post">
+                        <form action="carrinho_acao.php" method="post" data-carrinho>
                           <input type="hidden" name="acao" value="remover" />
                           <input type="hidden" name="voltar" value="carrinho.php" />
                           <input type="hidden" name="produto" value="<?= e($produto['id']) ?>" />
@@ -84,7 +85,7 @@ require __DIR__ . '/includes/cabecalho.php';
                 <tfoot>
                   <tr>
                     <th colspan="3" class="text-end fs-5">Total</th>
-                    <th class="text-end fs-5 text-warning"><?= formatar_preco($total) ?></th>
+                    <th class="text-end fs-5 text-warning" id="carrinho-total"><?= formatar_preco($total) ?></th>
                     <th></th>
                   </tr>
                 </tfoot>
@@ -95,7 +96,7 @@ require __DIR__ . '/includes/cabecalho.php';
               <div class="d-flex gap-2">
                 <a href="cardapio.php" class="btn btn-outline-secondary">Continuar comprando</a>
 
-                <form action="carrinho_acao.php" method="post">
+                <form action="carrinho_acao.php" method="post" data-carrinho>
                   <input type="hidden" name="acao" value="limpar" />
                   <input type="hidden" name="voltar" value="carrinho.php" />
                   <button type="submit" class="btn btn-outline-danger">Esvaziar carrinho</button>

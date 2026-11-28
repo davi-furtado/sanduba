@@ -19,34 +19,58 @@ if (!in_array($voltar, $paginasPermitidas, true)) {
     $voltar = 'carrinho.php';
 }
 
+// Executa a ação e guarda o resultado: $tipo (success/danger) e $mensagem.
+$tipo = 'success';
+
 switch ($acao) {
     case 'adicionar':
         $erro = carrinho_adicionar($id, $quantidade);
         if ($erro !== null) {
-            definir_flash('danger', $erro);
+            $tipo = 'danger';
+            $mensagem = $erro;
         } else {
-            definir_flash('success', buscar_produto($id)['nome'] . ' foi adicionado ao carrinho.');
+            $mensagem = buscar_produto($id)['nome'] . ' foi adicionado ao carrinho.';
         }
         break;
 
     case 'atualizar':
         carrinho_atualizar($id, $quantidade);
-        definir_flash('success', 'Carrinho atualizado.');
+        $mensagem = 'Carrinho atualizado.';
         break;
 
     case 'remover':
         carrinho_remover($id);
-        definir_flash('success', 'Item removido do carrinho.');
+        $mensagem = 'Item removido do carrinho.';
         break;
 
     case 'limpar':
         carrinho_limpar();
-        definir_flash('success', 'Carrinho esvaziado.');
+        $mensagem = 'Carrinho esvaziado.';
         break;
 
     default:
-        definir_flash('danger', 'Ação inválida.');
+        $tipo = 'danger';
+        $mensagem = 'Ação inválida.';
 }
 
+// O js/carrinho.js envia este cabeçalho e espera JSON, para atualizar a página
+// sem recarregar. Sem JavaScript, o formulário funciona como antes (redireciona).
+$viaFetch = ($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') === 'fetch';
+
+if ($viaFetch) {
+    $resumo = carrinho_resumo();
+
+    // Carrinho vazio: o JS recarrega a página para mostrar o aviso de "vazio",
+    // então a mensagem precisa esperar na sessão.
+    if ($resumo['vazio']) {
+        definir_flash($tipo, $mensagem);
+    }
+
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode(['tipo' => $tipo, 'mensagem' => $mensagem] + $resumo, JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+definir_flash($tipo, $mensagem);
 header('Location: ' . BASE_URL . $voltar);
 exit;
