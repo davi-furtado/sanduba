@@ -5,15 +5,18 @@
   "type": "module",
   "scripts": {
     "prepare-assets": "node scripts/copy-assets.js",
-    "format": "biome format --write .",
-    "lint": "biome lint .",
-    "check": "biome check ."
+    "format": "prettier --write \"**/*.{js,json,css,md}\"",
+    "lint": "eslint js scripts",
+    "check": "prettier --check \"**/*.{js,json,css,md}\" && eslint js scripts"
   },
   "dependencies": {
     "bootstrap": "^5.3.8",
     "bootstrap-icons": "^1.13.1"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.14"
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1"
   }
 }
