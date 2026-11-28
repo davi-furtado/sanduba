@@ -30,10 +30,12 @@ $instagram = 'https://github.com/davi-furtado/sanduba';
 $whatsapp = 'https://github.com/davi-furtado/sanduba';
 
 // Páginas do menu: chave => [arquivo, rótulo]
+// O pedido não fica aqui: ele só faz sentido com itens no carrinho, então é
+// alcançado por "Finalizar pedido" em carrinho.php (o link do carrinho é
+// montado à parte em includes/cabecalho.php).
 const MENU = [
     'index' => ['index.php', 'Início'],
     'cardapio' => ['cardapio.php', 'Cardápio'],
-    'pedido' => ['pedido.php', 'Fazer pedido'],
 ];
 
 session_start(); // o carrinho fica na sessão

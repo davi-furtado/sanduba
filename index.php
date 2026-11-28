@@ -29,8 +29,8 @@ require __DIR__ . '/includes/cabecalho.php';
                 Ver cardápio
               </a>
 
-              <a href="pedido.php" class="btn btn-danger btn-lg fw-bold">
-                Fazer pedido
+              <a href="carrinho.php" class="btn btn-danger btn-lg fw-bold">
+                Ver carrinho
               </a>
             </div>
           </div>
