@@ -13,17 +13,17 @@ define('RAIZ', dirname(__DIR__));
 $raizReal = str_replace('\\', '/', (string) realpath(RAIZ));
 $docRoot = str_replace('\\', '/', (string) realpath($_SERVER['DOCUMENT_ROOT'] ?? ''));
 $base = ($docRoot !== '' && str_starts_with($raizReal, $docRoot))
-    ? substr($raizReal, strlen($docRoot))
-    : '';
+  ? substr($raizReal, strlen($docRoot))
+  : '';
 define('BASE_URL', rtrim($base, '/') . '/');
 
 // Dados do negócio: usados nas páginas com o echo curto do PHP (nome, slogan, contato...).
 $nome = 'Sanduba Lanches';
 $slogan = 'Sabor que dá vontade de repetir.';
-$horario = ['Segunda a domingo', '18h às 23h'];
-$endereco = ['Rua dos Sabores, 123', 'Centro'];
+$horario = ['Quarta a domingo', '18h às 23h'];
+$endereco = ['Rua dos Sabores, 6767', 'Centro'];
 $telefone = '(22) 99999-9999';
-$email = 'contato@sandubalanches.com';
+$email = 'contato@sanduba.lanchonete';
 // A lanchonete é fictícia: as redes sociais apontam para o repositório.
 $instagram = 'https://github.com/davi-furtado/sanduba';
 $whatsapp = 'https://github.com/davi-furtado/sanduba';
@@ -33,8 +33,8 @@ $whatsapp = 'https://github.com/davi-furtado/sanduba';
 // alcançado por "Finalizar pedido" em carrinho.php (o link do carrinho é
 // montado à parte em includes/cabecalho.php).
 const MENU = [
-    'index' => ['index.php', 'Início'],
-    'cardapio' => ['cardapio.php', 'Cardápio'],
+  'index' => ['index.php', 'Início'],
+  'cardapio' => ['cardapio.php', 'Cardápio'],
 ];
 
 session_start(); // o carrinho fica na sessão
