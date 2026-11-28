@@ -43,6 +43,7 @@ if ($dados['email'] !== '' && !filter_var($dados['email'], FILTER_VALIDATE_EMAIL
 
 // O pedido vem do carrinho (sessão), não do formulário.
 $itens = carrinho_itens();
+$total = carrinho_total($itens);
 if ($itens === []) {
     $erros[] = 'Seu carrinho está vazio.';
 }
@@ -60,6 +61,23 @@ if ($dados['recebimento'] === 'entrega') {
 if (!in_array($dados['pagamento'], ['pix', 'dinheiro', 'cartao'], true)) {
     $erros[] = 'Selecione uma forma de pagamento.';
 }
+
+// Troco: só vale para pagamento em dinheiro e é opcional (vazio = valor exato).
+$pagarCom = null; // valor da nota que o cliente vai entregar, em centavos
+$troco = 0;
+if ($dados['pagamento'] === 'dinheiro' && campo('troco_para') !== '') {
+    $pagarCom = valor_em_centavos(campo('troco_para'));
+
+    if ($pagarCom === null) {
+        $erros[] = 'Informe um valor válido para o troco (ex.: 100 ou 100,00).';
+    } elseif ($pagarCom < $total) {
+        $erros[] = 'O valor para pagamento (' . formatar_preco($pagarCom)
+            . ') é menor que o total do pedido (' . formatar_preco($total) . ').';
+    } else {
+        $troco = $pagarCom - $total;
+    }
+}
+
 if (campo('confirmacao') !== '1') {
     $erros[] = 'Confirme os dados do pedido.';
 }
@@ -67,9 +85,8 @@ if (campo('confirmacao') !== '1') {
 $rotulosPagamento = ['pix' => 'Pix', 'dinheiro' => 'Dinheiro', 'cartao' => 'Cartão'];
 
 if ($erros === []) {
-    // TODO (MySQL): gravar o pedido aqui com PDO e prepared statements.
+    // Quando o MySQL for colocado, o pedido será gravado aqui.
     // Os preços vêm do catálogo (servidor), nunca do formulário.
-    $total = carrinho_total($itens);
     carrinho_limpar(); // pedido concluído: esvazia o carrinho
     http_response_code(200);
 } else {
@@ -132,11 +149,24 @@ require __DIR__ . '/includes/cabecalho.php';
               </p>
               <p class="mb-1">
                 <strong>Pagamento:</strong> <?= e($rotulosPagamento[$dados['pagamento']]) ?>
+                <?php if ($dados['pagamento'] === 'dinheiro'): ?>
+                  <?php if ($pagarCom === null || $troco === 0): ?>
+                    (valor exato, sem troco)
+                  <?php else: ?>
+                    (pagar com <?= formatar_preco($pagarCom) ?>)
+                  <?php endif; ?>
+                <?php endif; ?>
               </p>
               <p class="fs-5 mt-3 mb-0">
                 <strong>Total:</strong>
                 <span class="text-warning fw-bold"><?= formatar_preco($total) ?></span>
               </p>
+              <?php if ($troco > 0): ?>
+                <p class="fs-5 mb-0">
+                  <strong>Troco:</strong>
+                  <span class="text-warning fw-bold"><?= formatar_preco($troco) ?></span>
+                </p>
+              <?php endif; ?>
             </div>
           </div>
 

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 /**
  * Catálogo temporário de produtos.
- * Quando o MySQL for adicionado, troque o conteúdo de buscar_produtos()
- * (includes/funcoes.php) por uma consulta; o restante do site não muda.
+ * Quando o MySQL for colocado, buscar_produtos() (includes/funcoes.php) será
+ * trocada por uma consulta ao banco.
  *
  * Preço em centavos, para evitar problemas com float.
  * Estoque 0 = produto esgotado (aparece com badge vermelho e sem botão de compra).

@@ -3,8 +3,7 @@
 declare(strict_types=1);
 
 /**
- * Configurações gerais do site.
- * Carregue no topo de cada página: require __DIR__ . '/config/config.php';
+ * Configurações gerais do site, carregadas no topo de cada página.
  */
 
 define('RAIZ', dirname(__DIR__));
