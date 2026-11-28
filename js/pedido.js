@@ -28,6 +28,38 @@ if (form) {
     enderecoCard.classList.toggle('d-none', !entrega)
   }
 
+  // Troco: o campo só aparece (e só vale) para pagamento em dinheiro.
+  const campoTroco = document.getElementById('troco_para')
+  const blocoTroco = document.getElementById('troco-campo')
+  const previaTroco = document.getElementById('troco-previa')
+  const moeda = new Intl.NumberFormat('pt-BR', {
+    style: 'currency',
+    currency: 'BRL'
+  })
+
+  function atualizarTroco() {
+    const dinheiro =
+      form.querySelector('input[name="pagamento"]:checked')?.value ===
+      'dinheiro'
+
+    blocoTroco.classList.toggle('d-none', !dinheiro)
+    campoTroco.disabled = !dinheiro // desativado: não valida nem é enviado
+
+    // Trabalha em centavos para evitar erros de arredondamento.
+    const totalCentavos = Number(campoTroco.dataset.total)
+    const pagarCom = Math.round(campoTroco.valueAsNumber * 100)
+
+    if (!dinheiro || Number.isNaN(pagarCom)) {
+      previaTroco.textContent = 'Deixe em branco se for pagar o valor exato.'
+    } else if (pagarCom < totalCentavos) {
+      previaTroco.textContent = 'O valor é menor que o total do pedido.'
+    } else if (pagarCom === totalCentavos) {
+      previaTroco.textContent = 'Valor exato, sem troco.'
+    } else {
+      previaTroco.textContent = `Troco: ${moeda.format((pagarCom - totalCentavos) / 100)}`
+    }
+  }
+
   function validarGrupo(nome) {
     const invalido = !form.querySelector(`input[name="${nome}"]:checked`)
 
@@ -43,6 +75,7 @@ if (form) {
   form.addEventListener('submit', (event) => {
     form.classList.add('was-validated')
     atualizarEndereco()
+    atualizarTroco()
 
     const gruposValidos = Object.keys(grupos).map(validarGrupo).every(Boolean)
 
@@ -63,6 +96,7 @@ if (form) {
     const { name } = event.target
 
     if (name === 'recebimento') atualizarEndereco()
+    if (name === 'pagamento') atualizarTroco()
 
     if (form.classList.contains('was-validated') && name in grupos) {
       validarGrupo(name)
@@ -71,6 +105,8 @@ if (form) {
 
   // Revalida o campo editado após a primeira tentativa de envio.
   form.addEventListener('input', (event) => {
+    if (event.target === campoTroco) atualizarTroco()
+
     if (!form.classList.contains('was-validated')) return
 
     if (event.target.matches('input, select, textarea')) {
@@ -95,8 +131,10 @@ if (form) {
       })
 
       atualizarEndereco()
+      atualizarTroco()
     }, 0)
   })
 
   atualizarEndereco()
+  atualizarTroco()
 }

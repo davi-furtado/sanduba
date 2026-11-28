@@ -14,6 +14,21 @@ function formatar_preco(int $centavos): string
     return 'R$ ' . number_format($centavos / 100, 2, ',', '.');
 }
 
+/**
+ * Converte um valor digitado ("50", "50,5", "50.00") em centavos.
+ * Retorna null se o texto não for um valor em reais válido.
+ */
+function valor_em_centavos(string $texto): ?int
+{
+    $texto = str_replace(',', '.', trim($texto));
+
+    if (!preg_match('/^\d{1,6}(\.\d{1,2})?$/', $texto)) {
+        return null;
+    }
+
+    return (int) round((float) $texto * 100);
+}
+
 /** Retorna todos os produtos (hoje de data/produtos.php; depois, do MySQL). */
 function buscar_produtos(): array
 {

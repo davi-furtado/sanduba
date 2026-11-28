@@ -268,6 +268,36 @@ require __DIR__ . '/includes/cabecalho.php';
                     <div id="payment-feedback" class="invalid-feedback">
                       Selecione uma forma de pagamento.
                     </div>
+
+                    <!-- Troco (só aparece para pagamento em dinheiro) -->
+                    <div id="troco-campo" class="mt-3">
+                      <label for="troco_para" class="form-label">
+                        Vai pagar com quanto?
+                        <span class="text-body-secondary">(opcional, para calcular o troco)</span>
+                      </label>
+
+                      <div class="input-group">
+                        <span class="input-group-text">R$</span>
+                        <input
+                          type="number"
+                          class="form-control"
+                          id="troco_para"
+                          name="troco_para"
+                          min="<?= number_format($total / 100, 2, '.', '') ?>"
+                          step="0.01"
+                          placeholder="Ex.: 100,00"
+                          data-total="<?= $total ?>"
+                        />
+                        <div class="invalid-feedback">
+                          O valor deve ser igual ou maior que o total do pedido
+                          (<?= formatar_preco($total) ?>).
+                        </div>
+                      </div>
+
+                      <div id="troco-previa" class="form-text" aria-live="polite">
+                        Deixe em branco se for pagar o valor exato.
+                      </div>
+                    </div>
                   </div>
                 </div>
 
