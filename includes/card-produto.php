@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Card de produto.
  * Variável esperada: $produto (array).
@@ -9,8 +10,7 @@ $disponivel = $produto['estoque'] > 0;
   <img
     src="<?= BASE_URL . e($produto['imagem']) ?>"
     class="card-img-top"
-    alt="<?= e($produto['nome']) ?>"
-  />
+    alt="<?= e($produto['nome']) ?>" />
 
   <div class="card-body d-flex flex-column">
     <div class="d-flex justify-content-between align-items-start gap-2">
