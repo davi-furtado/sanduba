@@ -92,8 +92,22 @@ if (form) {
     primeiroInvalido?.focus()
   })
 
+  // Erros vindos do servidor (is-invalid): a marcação some quando o campo é corrigido.
+  function limparErroServidor(campo) {
+    if (campo.type === 'radio') {
+      form.querySelectorAll(`input[name="${campo.name}"]`).forEach((radio) => {
+        radio.classList.remove('is-invalid')
+      })
+      grupos[campo.name]?.classList.remove('d-block')
+    } else {
+      campo.classList.remove('is-invalid')
+    }
+  }
+
   form.addEventListener('change', (event) => {
     const { name } = event.target
+
+    limparErroServidor(event.target)
 
     if (name === 'recebimento') atualizarEndereco()
     if (name === 'pagamento') atualizarTroco()
@@ -106,6 +120,8 @@ if (form) {
   // Revalida o campo editado após a primeira tentativa de envio.
   form.addEventListener('input', (event) => {
     if (event.target === campoTroco) atualizarTroco()
+
+    limparErroServidor(event.target)
 
     if (!form.classList.contains('was-validated')) return
 
@@ -137,4 +153,7 @@ if (form) {
 
   atualizarEndereco()
   atualizarTroco()
+
+  // Depois de um erro do servidor, leva o foco ao primeiro campo marcado.
+  form.querySelector('.is-invalid')?.focus()
 }

@@ -29,6 +29,12 @@ function valor_em_centavos(string $texto): ?int
     return (int) round((float) $texto * 100);
 }
 
+/** Classe do Bootstrap que marca o campo como inválido, se o servidor encontrou erro nele. */
+function invalido(array $erros, string $campo): string
+{
+    return isset($erros[$campo]) ? ' is-invalid' : '';
+}
+
 /** Retorna todos os produtos (hoje de data/produtos.php; depois, do MySQL). */
 function buscar_produtos(): array
 {
