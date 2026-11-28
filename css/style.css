@@ -28,7 +28,7 @@ body {
   color: var(--bs-light);
   background:
     linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
-    url("../assets/hamburguer.jpg") center / cover;
+    url('../assets/hero.jxl') center / cover;
 }
 
 .hero h1 {
@@ -50,14 +50,6 @@ body {
 .product-card img {
   height: 220px;
   object-fit: cover;
-}
-
-/* =========================
-   Ícones das informações
-   ========================= */
-
-.info-icon {
-  font-size: 2.5rem;
 }
 
 /* =========================
