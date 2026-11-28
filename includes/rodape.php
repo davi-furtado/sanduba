@@ -36,6 +36,7 @@ $scripts ??= [];
     </footer>
 
     <script src="<?= BASE_URL ?>src/js/bootstrap.bundle.min.js"></script>
+    <script src="<?= BASE_URL ?>js/carrinho.js"></script>
     <?php foreach ($scripts as $script): ?>
       <script src="<?= BASE_URL . e($script) ?>"></script>
     <?php endforeach; ?>

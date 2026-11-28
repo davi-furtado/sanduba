@@ -102,6 +102,30 @@ function carrinho_quantidade(): int
     return array_sum(array_column(carrinho_itens(), 'quantidade'));
 }
 
+/**
+ * Estado atual do carrinho, pronto para virar JSON (usado pelo js/carrinho.js).
+ * Os valores em dinheiro já vão formatados ("R$ 22,90").
+ */
+function carrinho_resumo(): array
+{
+    $itens = carrinho_itens();
+    $linhas = [];
+
+    foreach ($itens as $item) {
+        $linhas[$item['produto']['id']] = [
+            'quantidade' => $item['quantidade'],
+            'subtotal' => formatar_preco($item['subtotal']),
+        ];
+    }
+
+    return [
+        'itens' => $linhas,
+        'total' => formatar_preco(carrinho_total($itens)),
+        'quantidade' => array_sum(array_column($itens, 'quantidade')),
+        'vazio' => $itens === [],
+    ];
+}
+
 /** Guarda uma mensagem para ser exibida na próxima página. */
 function definir_flash(string $tipo, string $mensagem): void
 {

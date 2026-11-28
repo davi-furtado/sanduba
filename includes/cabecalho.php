@@ -63,7 +63,7 @@ $paginaAtiva ??= '';
                 href="<?= BASE_URL ?>carrinho.php"
               >
                 <i class="bi bi-cart3" aria-hidden="true"></i> Carrinho
-                <span class="badge text-bg-warning"><?= carrinho_quantidade() ?></span>
+                <span class="badge text-bg-warning" id="carrinho-contador"><?= carrinho_quantidade() ?></span>
               </a>
             </li>
 
@@ -82,11 +82,12 @@ $paginaAtiva ??= '';
       </div>
     </nav>
 
-    <?php if ($flash = obter_flash()): ?>
-      <div class="container mt-3">
+    <!-- Mensagens (o js/carrinho.js também coloca alertas aqui) -->
+    <div class="container mt-3" id="mensagens" aria-live="polite">
+      <?php if ($flash = obter_flash()): ?>
         <div class="alert alert-<?= e($flash['tipo']) ?> alert-dismissible fade show mb-0" role="alert">
           <?= e($flash['mensagem']) ?>
           <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
         </div>
-      </div>
-    <?php endif; ?>
+      <?php endif; ?>
+    </div>
