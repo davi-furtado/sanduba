@@ -46,7 +46,7 @@ As pastas `includes/`, `config/` e `data/` têm um `.htaccess` que bloqueia o ac
 
 2. **XAMPP:** copie a pasta do projeto para `C:\xampp\htdocs\sanduba`, inicie o **Apache** no painel do XAMPP e acesse <http://localhost/sanduba/>.
 
-3. **Alternativa (sem XAMPP):** na pasta do projeto, rode `php -S localhost:8000` e acesse <http://localhost:8000>.
+3. **Alternativa (sem XAMPP):** na pasta do projeto, rode `php -S localhost:80` e acesse <http://localhost>. A porta 80 precisa estar livre, então pare o Apache do XAMPP antes (ou use outra porta, como `localhost:8000`).
 
 Para a página 404 funcionar no Apache, adicione `ErrorDocument 404 /sanduba/404.php`.
 
