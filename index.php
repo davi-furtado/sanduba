@@ -1,10 +1,10 @@
 <?php
 
 require __DIR__ . '/config/config.php';
-
 $paginaAtiva = 'index';
-
+$descricao = 'Hambúrgueres artesanais, porções crocantes e bebidas geladas. Veja o cardápio da ' . $nome . ' e monte seu pedido online.';
 require __DIR__ . '/includes/cabecalho.php';
+
 ?>
 
 <!-- Hero -->

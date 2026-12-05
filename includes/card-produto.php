@@ -5,12 +5,20 @@
  * Variável esperada: $produto (array).
  */
 $disponivel = $produto['estoque'] > 0;
+
 ?>
+
 <div class="card product-card h-100">
-  <img
-    src="<?= BASE_URL . e($produto['imagem']) ?>"
-    class="card-img-top"
-    alt="<?= e($produto['nome']) ?>" />
+  <?php if ($produto['imagem'] !== null): ?>
+    <img
+      src="<?= BASE_URL . e($produto['imagem']) ?>"
+      class="card-img-top"
+      alt="<?= e($produto['nome']) ?>" />
+  <?php else: ?>
+    <div class="card-img-top card-sem-imagem d-flex align-items-center justify-content-center bg-body-secondary text-body-secondary">
+      <i class="bi bi-image fs-1" aria-hidden="true"></i>
+    </div>
+  <?php endif; ?>
 
   <div class="card-body d-flex flex-column">
     <div class="d-flex justify-content-between align-items-start gap-2">

@@ -35,9 +35,14 @@ $whatsapp = 'https://github.com/davi-furtado/sanduba';
 const MENU = [
   'index' => ['index.php', 'Início'],
   'cardapio' => ['cardapio.php', 'Cardápio'],
+  'admin' => ['admin/produtos.php', 'Gerenciar produtos']
 ];
 
-session_start(); // o carrinho fica na sessão
+// A sessão guarda o carrinho e o usuário logado. O cookie não fica acessível ao JavaScript
+// e não é enviado em requisições vindas de outros sites (SameSite).
+session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax']);
+session_start();
 
+require_once __DIR__ . '/conexao.php';
 require_once __DIR__ . '/../includes/funcoes.php';
 require_once __DIR__ . '/../includes/carrinho-funcoes.php';

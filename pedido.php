@@ -4,6 +4,7 @@ require __DIR__ . '/config/config.php';
 
 $titulo = 'Fazer pedido';
 $paginaAtiva = 'pedido';
+$descricao = 'Finalize seu pedido na ' . $nome . ': escolha retirar no local ou entrega e a forma de pagamento.';
 $scripts = ['js/pedido.js'];
 
 // Sem itens no carrinho não há o que finalizar.

@@ -5,7 +5,9 @@
  * Variável opcional: $scripts - JS extras da página (ex.: ['js/pedido.js']).
  */
 $scripts ??= [];
+
 ?>
+
 <footer class="py-4">
   <div class="container">
     <div class="row align-items-center">
@@ -38,6 +40,7 @@ $scripts ??= [];
 
 <script src="<?= BASE_URL ?>src/js/bootstrap.bundle.min.js"></script>
 <script src="<?= BASE_URL ?>js/carrinho.js"></script>
+
 <?php foreach ($scripts as $script): ?>
   <script src="<?= BASE_URL . e($script) ?>"></script>
 <?php endforeach; ?>
