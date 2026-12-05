@@ -52,6 +52,11 @@ body {
   object-fit: cover;
 }
 
+/* Produto cadastrado sem imagem */
+.card-sem-imagem {
+  height: 220px;
+}
+
 /* =========================
    Mensagens (alertas)
    ========================= */

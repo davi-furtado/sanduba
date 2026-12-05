@@ -4,6 +4,7 @@ require __DIR__ . '/config/config.php';
 
 $titulo = 'Carrinho';
 $paginaAtiva = 'carrinho';
+$descricao = 'Confira os itens do seu carrinho na ' . $nome . ', ajuste as quantidades e finalize o pedido.';
 
 $itens = carrinho_itens();
 $total = carrinho_total($itens);

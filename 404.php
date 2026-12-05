@@ -5,6 +5,7 @@ require __DIR__ . '/config/config.php';
 http_response_code(404);
 
 $titulo = 'Página não encontrada';
+$descricao = 'A página que você procura não existe na ' . $nome . '. Volte ao início ou veja o cardápio.';
 
 require __DIR__ . '/includes/cabecalho.php';
 ?>

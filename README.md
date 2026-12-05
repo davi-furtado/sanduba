@@ -1,6 +1,6 @@
 # Sanduba
 
-Site para a lanchonete fictícia **Sanduba Lanches**. Feito com HTML, CSS, JavaScript, Bootstrap, PHP e (em breve) MySQL. Feito como trabalho para a disciplina de _Tecnologias para Desenvolvimento de Software I_.
+Site para a lanchonete fictícia **Sanduba Lanches**. Feito com HTML, CSS, JavaScript, Bootstrap, PHP e MySQL. Feito como trabalho para a disciplina de _Tecnologias para Desenvolvimento de Software I_.
 
 **Tema:** lanchonete de bairro, com cardápio, carrinho de compras e pedido online (retirar no local ou entrega).
 
@@ -12,9 +12,12 @@ Site para a lanchonete fictícia **Sanduba Lanches**. Feito com HTML, CSS, JavaS
 ## Funcionalidades
 
 - Páginas em PHP com os dados do negócio (nome, slogan, contato) em variáveis, definidas em `config/config.php`.
-- Cardápio dinâmico: os produtos ficam em um array (`data/produtos.php`) e são exibidos em cards com `foreach`. Um `if/else` mostra o badge **Em estoque** (verde) ou **Esgotado** (vermelho).
+- Cardápio dinâmico: os produtos ficam no banco MySQL (tabela `produtos`) e são exibidos em cards com `foreach`. Um `if/else` mostra o badge **Em estoque** (verde) ou **Esgotado** (vermelho).
 - Carrinho de compras guardado na sessão do servidor: adicionar, alterar quantidade, remover e esvaziar. Com JavaScript (`js/carrinho.js`, usando `fetch`), a tela atualiza sem recarregar a página; sem JavaScript, os formulários continuam funcionando normalmente.
 - Formulário de pedido (método POST) com validação no servidor, mensagens de erro/sucesso e exibição dos dados recebidos. Recebimento por **retirada no local** ou **entrega** (o endereço só é exigido na entrega). No pagamento em **dinheiro**, o cliente pode informar com quanto vai pagar e o site calcula o **troco** (ou aceita o valor exato).
+- **CRUD de produtos (E4)** em `admin/`: cadastrar, listar, editar (formulário já preenchido) e excluir (com tela de confirmação) os produtos do cardápio, usando MySQL via PDO. Com validação no servidor e erros por campo com Bootstrap.
+- **Login simples** para a área `admin/`: página `login.php`, usuário e senha conferidos no banco (tabela `usuarios`, senha guardada com `password_hash`), botão **Sair** no menu e redirecionamento para o login quando a página é aberta sem entrar. Conta de demonstração: usuário `admin`, senha `sanduba123` (troque em um projeto real).
+- **Recurso extra: busca e filtro** no cardápio (veja a seção abaixo).
 
 ## Estrutura
 
@@ -24,14 +27,17 @@ sanduba/
 ├── carrinho_acao.php                    adiciona/atualiza/remove itens (POST)
 ├── pedido_processar.php                 valida e exibe o pedido (POST)
 ├── 404.php                              página de erro 404
-├── includes/                            cabecalho, rodape, card-produto, funcoes
+├── admin/                               CRUD de produtos (lista, formulário, salvar, excluir)
+├── login.php, logout.php                entrar e sair da área admin
+├── banco/sanduba.sql                    tabelas `produtos` (10 produtos iniciais) e `usuarios`
+├── includes/                            cabecalho, rodape, card-produto, funcoes, carrinho-funcoes
 ├── config/config.php                    nome, contato, redes sociais, menu, BASE_URL
-├── data/produtos.php                    catálogo temporário (será substituído pelo MySQL)
+├── config/conexao.php                   conexão com o MySQL via PDO
 ├── css/  js/  assets/                   estilos, scripts e imagens
 └── src/                                 Bootstrap gerado (não versionado)
 ```
 
-As pastas `includes/`, `config/` e `data/` têm um `.htaccess` que bloqueia o acesso direto pelo navegador (Apache).
+As pastas `includes/` e `config/` têm um `.htaccess` que bloqueia o acesso direto pelo navegador (Apache).
 
 ## Como abrir o projeto
 
@@ -44,11 +50,44 @@ As pastas `includes/`, `config/` e `data/` têm um `.htaccess` que bloqueia o ac
 
    Os arquivos gerados ficam em `src/` e não são versionados.
 
-2. **XAMPP:** copie a pasta do projeto para `C:\xampp\htdocs\sanduba`, inicie o **Apache** no painel do XAMPP e acesse <http://localhost/sanduba/>.
+2. **Banco de dados:** no painel do XAMPP, inicie o **MySQL** (e o Apache). No phpMyAdmin (<http://localhost/phpmyadmin>), abra a aba **Importar**, escolha `banco/sanduba.sql` e execute. Isso cria o banco `sanduba` com as tabelas `produtos` (já com o cardápio) e `usuarios` (com a conta `admin`). A conexão (`config/conexao.php`) usa o padrão do XAMPP: usuário `root`, sem senha. Se o seu MySQL tiver senha ou outra porta, crie `config/banco.local.php` (não é versionado):
 
-3. **Alternativa (sem XAMPP):** na pasta do projeto, rode `php -S localhost:80` e acesse <http://localhost>. A porta 80 precisa estar livre, então pare o Apache do XAMPP antes (ou use outra porta, como `localhost:8000`).
+   ```php
+   <?php return ['usuario' => 'root', 'senha' => 'sua-senha', 'porta' => 3306];
+   ```
+
+3. **XAMPP:** copie a pasta do projeto para `C:\xampp\htdocs\sanduba` e acesse <http://localhost/sanduba/>.
+
+4. **Alternativa (sem copiar para o htdocs):** na pasta do projeto, rode `php -S localhost:80` e acesse <http://localhost>. A porta 80 precisa estar livre, então pare o Apache do XAMPP antes (ou use outra porta, como `localhost:8000`).
 
 Para a página 404 funcionar no Apache, adicione `ErrorDocument 404 /sanduba/404.php`.
+
+## Recurso extra: busca e filtro
+
+No cardápio (`cardapio.php`) o cliente pode **buscar** por nome ou ingrediente, **filtrar** por categoria, mostrar **só o que está em estoque** e **ordenar** (ordem do cardápio, nome, menor ou maior preço). A lista de produtos do `admin/` também tem busca por texto e categoria.
+
+**Como funciona:**
+
+- O formulário usa o método **GET**, então os filtros ficam na URL (`cardapio.php?q=bacon&categoria=Lanches`) e o resultado pode ser compartilhado por link. Funciona sem JavaScript.
+- `filtros_da_busca()` (em `includes/funcoes.php`) lê o `$_GET` e só aceita valores válidos (categoria e ordenação da lista).
+- `buscar_produtos()` monta o `WHERE` com `LIKE` e **prepared statements** do PDO: o texto digitado vai como parâmetro, nunca concatenado no SQL (evita SQL injection). Os caracteres `%` e `_` são escapados para valerem literalmente. O `ORDER BY` vem de uma lista fixa (`ORDENACOES`).
+- A tabela usa a collation `utf8mb4_unicode_ci`, então a busca ignora maiúsculas e acentos: "porcao" encontra "Porção".
+
+### Como pesquisamos
+
+**Base: as aulas do IFF.** A maior parte do que usamos neste projeto (PHP, formulários com `GET` e `POST`, sessões, `includes`, conexão com o banco via PDO e o CRUD) aprendemos nas aulas de _Tecnologias para Desenvolvimento de Software I_, no IFF, com o professor Everaldo Júnior, e aplicamos nos exercícios e nos trabalhos E3 e E4. A sintaxe do SQL (`CREATE TABLE`, `INSERT`, `SELECT`, `WHERE`, `UPDATE`, `DELETE`) já tínhamos visto nas aulas de _Bancos de Dados_, no 1º ano. Como o recurso extra precisa ser algo que não vimos em aula, a busca e o filtro foram pesquisados à parte, a partir desse conhecimento: o que faltava era usar `LIKE` com segurança, ordenar sem abrir brecha de SQL injection e fazer a busca ignorar acentos.
+
+**Ferramentas.** Para rodar o projeto, chegamos a testar o **Laragon**, mas o programa passou a exigir pagamento (licença) para continuar usando, então voltamos para o **XAMPP**, que é gratuito. Por isso o README ensina a abrir o projeto com o XAMPP (Apache e MySQL, com o phpMyAdmin para importar o `.sql`).
+
+**Fontes.** A pesquisa teve o apoio do Claude (veja "Uso de IA"), que levantou páginas da documentação oficial e resumiu o que cada uma ensina; depois nós lemos, testamos no cardápio e passamos a explicar com as nossas palavras. O que ficou aplicado no código:
+
+| Dúvida                                                      | Fonte                                                                                                                 | O que aprendemos                                                                                                                                                                                     | Onde está no código                                                         |
+| ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Como colocar o texto digitado na consulta sem abrir brecha? | [PHP: Prepared statements (manual do PHP)](https://www.php.net/manual/en/pdo.prepared-statements.php)                 | Com _prepared statements_ o texto vai como parâmetro, separado do SQL, o que evita SQL injection. Só vale para dados: se qualquer pedaço do SQL for montado com texto do usuário, a brecha continua. | `buscar_produtos()`, com os parâmetros `:q_nome`, `:categoria`              |
+| Como escolher a ordenação sem concatenar texto do usuário?  | [PHP: SQL Injection (manual do PHP)](https://www.php.net/manual/en/security.database.sql-injection.php)               | Parâmetros só servem para dados. Partes dinâmicas como o `ORDER BY` devem ser conferidas contra uma lista conhecida de valores permitidos.                                                           | A constante `ORDENACOES` e `filtros_da_busca()`                             |
+| Como o `LIKE` encontra um pedaço do texto?                  | [MySQL: String Comparison Functions (LIKE)](https://dev.mysql.com/doc/refman/9.7/en/string-comparison-functions.html) | `%` casa qualquer quantidade de caracteres e `_` casa um só. Para buscar esses símbolos de verdade, é preciso escapá-los com a barra invertida (`\`).                                                | `'%' . addcslashes($q, '%_\\') . '%'` em `buscar_produtos()`                |
+| Por que "porcao" encontra "Porção"?                         | [MySQL: Collation Naming Conventions](https://dev.mysql.com/doc/refman/8.4/en/charset-collation-names.html)           | O sufixo `_ci` da collation (`utf8mb4_unicode_ci`) faz o MySQL ignorar maiúsculas e também acentos nas comparações.                                                                                  | `COLLATE utf8mb4_unicode_ci` em `banco/sanduba.sql`                         |
+| Como fazer a busca virar um link compartilhável?            | [MDN: Sending form data](https://developer.mozilla.org/en-US/docs/Learn/Forms/Sending_and_retrieving_form_data)       | Um formulário com `method="get"` coloca os campos na URL (`?q=bacon&categoria=Lanches`). O GET serve para consultar dados, sem efeitos colaterais, que é o caso da busca.                            | O `<form method="get">` de `cardapio.php` e `$_GET` em `filtros_da_busca()` |
 
 ## Imagens
 
@@ -69,7 +108,7 @@ As imagens ficam em `assets/` no formato **JPEG XL (.jxl)**. Para ver as imagens
 
 ## Uso de IA
 
-Foi usado o Claude (Anthropic) como ferramenta de apoio, principalmente para sugerir a organização das pastas (`config/`, `includes/`, `data/`), montar o carrinho e a validação do formulário, e buscar e converter as imagens. A dupla revisou o código gerado e é responsável por tudo o que foi entregue.
+Foi usado o Claude (Anthropic) como ferramenta de apoio, principalmente para sugerir a organização das pastas (`config/`, `includes/`), montar o carrinho e a validação do formulário, e buscar e converter as imagens. No E4, a IA ajudou a desenhar a tabela `produtos`, a conexão PDO, o CRUD em `admin/` e a busca e filtro do cardápio, e a testar o fluxo (cadastrar, editar, excluir e buscar) em um banco de teste. A dupla revisou o código gerado e é responsável por tudo o que foi entregue.
 
 ## Licença
 

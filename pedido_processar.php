@@ -113,6 +113,7 @@ carrinho_limpar(); // pedido concluído: esvazia o carrinho
 
 $titulo = 'Resumo do pedido';
 $paginaAtiva = 'pedido';
+$descricao = 'Resumo do seu pedido na ' . $nome . '.';
 
 require __DIR__ . '/includes/cabecalho.php';
 ?>
