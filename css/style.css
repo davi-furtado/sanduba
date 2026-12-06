@@ -39,6 +39,24 @@ body {
    Cards
    ========================= */
 
+/* Cantos concêntricos: raio do cartão = raio do que fica dentro + espaço até a borda.
+   Dentro dos cartões ficam campos e botões com o raio padrão (--bs-border-radius, 6px).
+   O espaço é o padding do cartão (1rem) mais a borda (1px): 6 + 16 + 1 = 23px. */
+.card {
+  --bs-card-border-radius: calc(
+    var(--bs-border-radius) + var(--bs-card-spacer-x) +
+      var(--bs-card-border-width)
+  );
+}
+
+/* No card de produto, o que fica perto do canto é o botão pequeno (btn-sm, 4px): 4 + 16 + 1 = 21px. */
+.product-card {
+  --bs-card-border-radius: calc(
+    var(--bs-border-radius-sm) + var(--bs-card-spacer-x) +
+      var(--bs-card-border-width)
+  );
+}
+
 .product-card {
   transition: transform 0.2s ease;
 }
