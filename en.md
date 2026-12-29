@@ -95,21 +95,66 @@ Claude (Anthropic) was used as a support tool, mainly to suggest the folder orga
 
 ### Structure
 
+Generated with [PyleTree](https://github.com/davi-furtado/pyletree) (`pyletree -git -d -n -i "assets/*"`); the comments were added by hand:
+
 ```text
 sanduba/
-├── index.php, cardapio.php, carrinho.php, pedido.php   pages
-├── carrinho_acao.php                    adds/updates/removes items (POST)
-├── pedido_processar.php                 validates and shows the order (POST)
-├── 404.php                              404 error page
-├── admin/                               product CRUD (list, form, save, delete)
-├── login.php, logout.php                enter and leave the admin area
-├── Dockerfile, compose.yaml, docker/    website and database in Docker
-├── banco/sanduba.sql                    `produtos` (10 initial products) and `usuarios` tables
-├── includes/                            header, footer, product card and functions
-├── config/config.php                    name, contact, social media, menu, BASE_URL
-├── config/conexao.php                   MySQL connection through PDO
-├── css/  js/  assets/                   styles, scripts and images
-└── src/                                 generated Bootstrap (not versioned)
+├── .github/
+│   └── workflows/
+│       └── ci.yml        # checks the code on every push and pull request
+├── admin/                # product CRUD (list, form, save, delete)
+│   ├── produto_excluir.php
+│   ├── produto_form.php
+│   ├── produto_salvar.php
+│   └── produtos.php
+├── assets/               # images
+├── banco/
+│   └── sanduba.sql       # produtos (10 initial products) and usuarios tables
+├── config/
+│   ├── .htaccess
+│   ├── conexao.php       # MySQL connection through PDO
+│   └── config.php        # name, contact, social networks, menu, BASE_URL
+├── css/
+│   └── style.css
+├── docker/
+│   └── banco.local.php
+├── includes/             # page parts and functions
+│   ├── .htaccess
+│   ├── cabecalho.php
+│   ├── card-produto.php
+│   ├── carrinho-funcoes.php
+│   ├── funcoes.php
+│   └── rodape.php
+├── js/
+│   ├── carrinho.js
+│   ├── pedido.js
+│   └── theme.js
+├── scripts/
+│   └── copy-assets.js    # copies Bootstrap to src/ (not in Git)
+├── .dockerignore
+├── .editorconfig
+├── .gitignore
+├── .htaccess
+├── .prettierignore
+├── .prettierrc.json
+├── 404.php               # 404 error page
+├── cardapio.php
+├── carrinho.php
+├── carrinho_acao.php     # adds, updates and removes items (POST)
+├── compose.yaml          # website and database in Docker
+├── Dockerfile            # Docker image
+├── en.md
+├── eslint.config.js
+├── favicon.ico
+├── index.php
+├── LICENSE
+├── login.php             # admin sign-in
+├── logout.php            # admin sign-out
+├── package-lock.json
+├── package.json
+├── pedido.php
+├── pedido_processar.php  # validates and shows the order (POST)
+└── README.md             # this README in Portuguese
 ```
 
 The `includes/` and `config/` folders have an `.htaccess` file that blocks direct access from the browser (Apache).
