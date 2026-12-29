@@ -1,13 +1,26 @@
+<div align="center">
+
 # Sanduba
+
+_Site de uma lanchonete fictícia, com cardápio, carrinho e pedido online._
+
+![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS-663399?style=for-the-badge&logo=css&logoColor=white)
+[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green?style=for-the-badge)](LICENSE)
+
+🇧🇷 Português | [🇺🇸 English](en.md)
+
+</div>
+
+## Sobre
 
 Site para a lanchonete fictícia **Sanduba Lanches**. Feito com HTML, CSS, JavaScript, Bootstrap, PHP e MySQL. Feito como trabalho para a disciplina de _Tecnologias para Desenvolvimento de Software I_.
 
 **Tema:** lanchonete de bairro, com cardápio, carrinho de compras e pedido online (retirar no local ou entrega).
-
-## Autores
-
-- Davi Reis Furtado
-- Arthur Figueiredo Mozella
 
 ## Funcionalidades
 
@@ -17,29 +30,21 @@ Site para a lanchonete fictícia **Sanduba Lanches**. Feito com HTML, CSS, JavaS
 - Formulário de pedido (método POST) com validação no servidor, mensagens de erro/sucesso e exibição dos dados recebidos. Recebimento por **retirada no local** ou **entrega** (o endereço só é exigido na entrega). No pagamento em **dinheiro**, o cliente pode informar com quanto vai pagar e o site calcula o **troco** (ou aceita o valor exato).
 - **CRUD de produtos (E4)** em `admin/`: cadastrar, listar, editar (formulário já preenchido) e excluir (com tela de confirmação) os produtos do cardápio, usando MySQL via PDO. Com validação no servidor e erros por campo com Bootstrap.
 - **Login simples** para a área `admin/`: página `login.php`, usuário e senha conferidos no banco (tabela `usuarios`, senha guardada com `password_hash`), botão **Sair** no menu e redirecionamento para o login quando a página é aberta sem entrar. Conta de demonstração: usuário `admin`, senha `sanduba123` (troque em um projeto real).
-- **Recurso extra: busca e filtro** no cardápio (veja a seção abaixo).
+- **Recurso extra: busca e filtro** no cardápio ([veja a seção](#recurso-extra-busca-e-filtro)).
 
-## Estrutura
+## Instalação
 
+### Requisitos
+
+- [Node.js](https://nodejs.org/) e npm
+- [XAMPP](https://www.apachefriends.org/), com PHP e MySQL
+
+### Passo a passo
+
+```sh
+git clone https://github.com/davi-furtado/sanduba.git
+cd sanduba
 ```
-sanduba/
-├── index.php, cardapio.php, carrinho.php, pedido.php   páginas
-├── carrinho_acao.php                    adiciona/atualiza/remove itens (POST)
-├── pedido_processar.php                 valida e exibe o pedido (POST)
-├── 404.php                              página de erro 404
-├── admin/                               CRUD de produtos (lista, formulário, salvar, excluir)
-├── login.php, logout.php                entrar e sair da área admin
-├── banco/sanduba.sql                    tabelas `produtos` (10 produtos iniciais) e `usuarios`
-├── includes/                            cabecalho, rodape, card-produto, funcoes, carrinho-funcoes
-├── config/config.php                    nome, contato, redes sociais, menu, BASE_URL
-├── config/conexao.php                   conexão com o MySQL via PDO
-├── css/  js/  assets/                   estilos, scripts e imagens
-└── src/                                 Bootstrap gerado (não versionado)
-```
-
-As pastas `includes/` e `config/` têm um `.htaccess` que bloqueia o acesso direto pelo navegador (Apache).
-
-## Como abrir o projeto
 
 1. Instale as dependências Node.js e gere os assets locais do Bootstrap e Bootstrap Icons:
 
@@ -56,11 +61,16 @@ As pastas `includes/` e `config/` têm um `.htaccess` que bloqueia o acesso dire
    <?php return ['usuario' => 'root', 'senha' => 'sua-senha', 'porta' => 3306];
    ```
 
-3. **XAMPP:** copie a pasta do projeto para `C:\xampp\htdocs\sanduba` e acesse <http://localhost/sanduba/>.
+## Como usar
 
-4. **Alternativa (sem copiar para o htdocs):** na pasta do projeto, rode `php -S localhost:80` e acesse <http://localhost>. A porta 80 precisa estar livre, então pare o Apache do XAMPP antes (ou use outra porta, como `localhost:8000`).
+Com os assets gerados e o banco importado, há dois jeitos de abrir:
+
+- **XAMPP:** copie a pasta do projeto para `C:\xampp\htdocs\sanduba` e acesse <http://localhost/sanduba/>.
+- **Alternativa (sem copiar para o htdocs):** na pasta do projeto, rode `php -S localhost:80` e acesse <http://localhost>. A porta 80 precisa estar livre, então pare o Apache do XAMPP antes (ou use outra porta, como `localhost:8000`).
 
 Para a página 404 funcionar no Apache, adicione `ErrorDocument 404 /sanduba/404.php`.
+
+Para gerenciar os produtos, entre em **Entrar** com a conta de demonstração: usuário `admin`, senha `sanduba123`.
 
 ## Recurso extra: busca e filtro
 
@@ -110,6 +120,53 @@ As imagens ficam em `assets/` no formato **JPEG XL (.jxl)**. Para ver as imagens
 
 Foi usado o Claude (Anthropic) como ferramenta de apoio, principalmente para sugerir a organização das pastas (`config/`, `includes/`), montar o carrinho e a validação do formulário, e buscar e converter as imagens. No E4, a IA ajudou a desenhar a tabela `produtos`, a conexão PDO, o CRUD em `admin/` e a busca e filtro do cardápio, e a testar o fluxo (cadastrar, editar, excluir e buscar) em um banco de teste. A dupla revisou o código gerado e é responsável por tudo o que foi entregue.
 
+## Desenvolvimento
+
+### Estrutura
+
+```text
+sanduba/
+├── index.php, cardapio.php, carrinho.php, pedido.php   páginas
+├── carrinho_acao.php                    adiciona/atualiza/remove itens (POST)
+├── pedido_processar.php                 valida e exibe o pedido (POST)
+├── 404.php                              página de erro 404
+├── admin/                               CRUD de produtos (lista, formulário, salvar, excluir)
+├── login.php, logout.php                entrar e sair da área admin
+├── banco/sanduba.sql                    tabelas `produtos` (10 produtos iniciais) e `usuarios`
+├── includes/                            cabecalho, rodape, card-produto, funcoes, carrinho-funcoes
+├── config/config.php                    nome, contato, redes sociais, menu, BASE_URL
+├── config/conexao.php                   conexão com o MySQL via PDO
+├── css/  js/  assets/                   estilos, scripts e imagens
+└── src/                                 Bootstrap gerado (não versionado)
+```
+
+As pastas `includes/` e `config/` têm um `.htaccess` que bloqueia o acesso direto pelo navegador (Apache).
+
+## Histórico de versões
+
+- **v2.0.1** (06/12/2026): ajuste visual nos cantos dos cartões.
+- **v2.0.0** (05/12/2026): CRUD de produtos com MySQL, busca e filtro no cardápio e login.
+- **v1.5.0 a v1.5.7** (28/11/2026): documentação, carrinho sem recarregar a página, troco e ajustes.
+- **v1.1.0 a v1.4.0** (28/11/2026): PHP, carrinho, formulário de pedido e novos produtos.
+- **v1.0.0 a v1.0.3** (28/11/2026): site estático e preparação para o PHP.
+
+Os detalhes de cada versão estão em [releases](https://github.com/davi-furtado/sanduba/releases).
+
+## Como contribuir
+
+Encontrou um erro ou tem uma ideia? Abra uma [issue](https://github.com/davi-furtado/sanduba/issues). Para enviar uma mudança:
+
+1. Faça um [fork](https://github.com/davi-furtado/sanduba/fork) do repositório.
+2. Crie um branch: `git checkout -b minha-mudanca`.
+3. Faça o commit: `git commit -m "Descreva a mudança"`.
+4. Envie o branch: `git push origin minha-mudanca`.
+5. Abra um pull request.
+
+## Autores
+
+- [Davi Reis Furtado](https://github.com/davi-furtado)
+- Arthur Figueiredo Mozella
+
 ## Licença
 
-Este projeto está sob a licença _MIT_. Consulte o arquivo [LICENSE](LICENSE) para mais informações.
+Distribuído sob a licença MIT. Veja o arquivo [LICENSE](LICENSE).
