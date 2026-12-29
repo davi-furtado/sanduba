@@ -172,6 +172,7 @@ sanduba/
 │   └── copy-assets.js    # copia o Bootstrap para src/ (fora do Git)
 ├── .dockerignore
 ├── .editorconfig
+├── .gitattributes
 ├── .gitignore
 ├── .htaccess
 ├── .prettierignore
