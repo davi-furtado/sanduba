@@ -64,7 +64,7 @@ Instead of the steps above, with [Docker](https://docs.docker.com/get-started/ge
 docker compose up --build
 ```
 
-This starts the website and the database, with `sanduba.sql` already imported, so XAMPP is not needed. Open `http://localhost:8080/`. To erase the database and start over, use `docker compose down -v`.
+This starts the website and the database, with `sanduba.sql` already imported, so XAMPP is not needed. Open `http://localhost/`. Port 80 must be free, so stop XAMPP's Apache first (or change `80:80` in `compose.yaml`). To erase the database and start over, use `docker compose down -v`.
 
 ## Usage
 

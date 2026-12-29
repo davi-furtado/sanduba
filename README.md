@@ -69,7 +69,7 @@ Em vez dos passos acima, com o [Docker](https://docs.docker.com/get-started/get-
 docker compose up --build
 ```
 
-Sobe o site e o banco, já com o `sanduba.sql` importado, sem precisar do XAMPP. Abra `http://localhost:8080/`. Para apagar o banco e começar de novo, use `docker compose down -v`.
+Sobe o site e o banco, já com o `sanduba.sql` importado, sem precisar do XAMPP. Abra `http://localhost/`. A porta 80 precisa estar livre, então pare o Apache do XAMPP antes (ou troque `80:80` no `compose.yaml`). Para apagar o banco e começar de novo, use `docker compose down -v`.
 
 ## Como usar
 
