@@ -12,7 +12,7 @@ _Website of a fictional snack bar, with menu, cart and online ordering._
 ![CSS](https://img.shields.io/badge/CSS-663399?style=for-the-badge&logo=css&logoColor=white)
 [![License MIT](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)](LICENSE)
 
-🇺🇸 English | [🇧🇷 Português](README.md)
+[🇧🇷 Português](README.md) | 🇺🇸 English
 
 </div>
 
