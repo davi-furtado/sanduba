@@ -56,6 +56,16 @@ A website for the fictional snack bar **Sanduba Lanches**, made with HTML, CSS, 
    <?php return ['usuario' => 'root', 'senha' => 'your-password', 'porta' => 3306];
    ```
 
+### With Docker
+
+Instead of the steps above, with [Docker](https://docs.docker.com/get-started/get-docker/) installed, run this in the project folder:
+
+```bash
+docker compose up --build
+```
+
+This starts the website and the database, with `sanduba.sql` already imported, so XAMPP is not needed. Open `http://localhost:8080/`. To erase the database and start over, use `docker compose down -v`.
+
 ## Usage
 
 There are two ways to open it:
@@ -93,6 +103,7 @@ sanduba/
 ├── 404.php                              404 error page
 ├── admin/                               product CRUD (list, form, save, delete)
 ├── login.php, logout.php                enter and leave the admin area
+├── Dockerfile, compose.yaml, docker/    website and database in Docker
 ├── banco/sanduba.sql                    `produtos` (10 initial products) and `usuarios` tables
 ├── includes/                            header, footer, product card and functions
 ├── config/config.php                    name, contact, social media, menu, BASE_URL

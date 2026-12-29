@@ -61,6 +61,16 @@ cd sanduba
    <?php return ['usuario' => 'root', 'senha' => 'sua-senha', 'porta' => 3306];
    ```
 
+### Com Docker
+
+Em vez dos passos acima, com o [Docker](https://docs.docker.com/get-started/get-docker/) instalado, rode na pasta do projeto:
+
+```bash
+docker compose up --build
+```
+
+Sobe o site e o banco, já com o `sanduba.sql` importado, sem precisar do XAMPP. Abra `http://localhost:8080/`. Para apagar o banco e começar de novo, use `docker compose down -v`.
+
 ## Como usar
 
 Com os assets gerados e o banco importado, há dois jeitos de abrir:
@@ -118,7 +128,7 @@ As imagens ficam em `assets/` no formato **JPEG XL (.jxl)**. Para ver as imagens
 
 ## Uso de IA
 
-Foi usado o Claude (Anthropic) como ferramenta de apoio, principalmente para sugerir a organização das pastas (`config/`, `includes/`), montar o carrinho e a validação do formulário, e buscar e converter as imagens. No E4, a IA ajudou a desenhar a tabela `produtos`, a conexão PDO, o CRUD em `admin/` e a busca e filtro do cardápio, e a testar o fluxo (cadastrar, editar, excluir e buscar) em um banco de teste. A dupla revisou o código gerado e é responsável por tudo o que foi entregue.
+Foi usado o Claude (Anthropic) como ferramenta de apoio, principalmente para sugerir a organização das pastas (`config/`, `includes/`), montar o carrinho e a validação do formulário, e buscar e converter as imagens. No E4, a IA ajudou a desenhar a tabela `produtos`, a conexão PDO, o CRUD em `admin/` e a busca e filtro do cardápio, e a testar o fluxo (cadastrar, editar, excluir e buscar) em um banco de teste. Os arquivos do Docker também foram feitos com ela. A dupla revisou o código gerado e é responsável por tudo o que foi entregue.
 
 ## Desenvolvimento
 
@@ -132,6 +142,7 @@ sanduba/
 ├── 404.php                              página de erro 404
 ├── admin/                               CRUD de produtos (lista, formulário, salvar, excluir)
 ├── login.php, logout.php                entrar e sair da área admin
+├── Dockerfile, compose.yaml, docker/    site e banco no Docker
 ├── banco/sanduba.sql                    tabelas `produtos` (10 produtos iniciais) e `usuarios`
 ├── includes/                            cabecalho, rodape, card-produto, funcoes, carrinho-funcoes
 ├── config/config.php                    nome, contato, redes sociais, menu, BASE_URL
