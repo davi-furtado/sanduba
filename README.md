@@ -134,21 +134,66 @@ Foi usado o Claude (Anthropic) como ferramenta de apoio, principalmente para sug
 
 ### Estrutura
 
+Gerada com o [PyleTree](https://github.com/davi-furtado/pyletree) (`pyletree -git -d -n -i "assets/*"`); os comentários foram acrescentados à mão:
+
 ```text
 sanduba/
-├── index.php, cardapio.php, carrinho.php, pedido.php   páginas
-├── carrinho_acao.php                    adiciona/atualiza/remove itens (POST)
-├── pedido_processar.php                 valida e exibe o pedido (POST)
-├── 404.php                              página de erro 404
-├── admin/                               CRUD de produtos (lista, formulário, salvar, excluir)
-├── login.php, logout.php                entrar e sair da área admin
-├── Dockerfile, compose.yaml, docker/    site e banco no Docker
-├── banco/sanduba.sql                    tabelas `produtos` (10 produtos iniciais) e `usuarios`
-├── includes/                            cabecalho, rodape, card-produto, funcoes, carrinho-funcoes
-├── config/config.php                    nome, contato, redes sociais, menu, BASE_URL
-├── config/conexao.php                   conexão com o MySQL via PDO
-├── css/  js/  assets/                   estilos, scripts e imagens
-└── src/                                 Bootstrap gerado (não versionado)
+├── .github/
+│   └── workflows/
+│       └── ci.yml        # confere o código a cada push e pull request
+├── admin/                # CRUD de produtos (lista, formulário, salvar, excluir)
+│   ├── produto_excluir.php
+│   ├── produto_form.php
+│   ├── produto_salvar.php
+│   └── produtos.php
+├── assets/               # imagens
+├── banco/
+│   └── sanduba.sql       # tabelas produtos (10 produtos iniciais) e usuarios
+├── config/
+│   ├── .htaccess
+│   ├── conexao.php       # conexão com o MySQL via PDO
+│   └── config.php        # nome, contato, redes sociais, menu, BASE_URL
+├── css/
+│   └── style.css
+├── docker/
+│   └── banco.local.php
+├── includes/             # partes das páginas e funções
+│   ├── .htaccess
+│   ├── cabecalho.php
+│   ├── card-produto.php
+│   ├── carrinho-funcoes.php
+│   ├── funcoes.php
+│   └── rodape.php
+├── js/
+│   ├── carrinho.js
+│   ├── pedido.js
+│   └── theme.js
+├── scripts/
+│   └── copy-assets.js    # copia o Bootstrap para src/ (fora do Git)
+├── .dockerignore
+├── .editorconfig
+├── .gitignore
+├── .htaccess
+├── .prettierignore
+├── .prettierrc.json
+├── 404.php               # página de erro 404
+├── cardapio.php
+├── carrinho.php
+├── carrinho_acao.php     # adiciona, atualiza e remove itens (POST)
+├── compose.yaml          # site e banco no Docker
+├── Dockerfile            # imagem Docker
+├── en.md                 # este README em inglês
+├── eslint.config.js
+├── favicon.ico
+├── index.php
+├── LICENSE
+├── login.php             # entrada na área admin
+├── logout.php            # saída da área admin
+├── package-lock.json
+├── package.json
+├── pedido.php
+├── pedido_processar.php  # valida e exibe o pedido (POST)
+└── README.md
 ```
 
 As pastas `includes/` e `config/` têm um `.htaccess` que bloqueia o acesso direto pelo navegador (Apache).
