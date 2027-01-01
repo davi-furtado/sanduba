@@ -4,13 +4,14 @@
 
 _Site de uma lanchonete fictícia, com cardápio, carrinho e pedido online._
 
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS](https://img.shields.io/badge/CSS-663399?style=for-the-badge&logo=css&logoColor=white)
-[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green?style=for-the-badge)](LICENSE)
+<img src="docs/icons/php.svg" width="48" height="48" alt="PHP" title="PHP" />
+<img src="docs/icons/mysql.svg" width="48" height="48" alt="MySQL" title="MySQL" />
+<img src="docs/icons/bootstrap.svg" width="48" height="48" alt="Bootstrap" title="Bootstrap" />
+<img src="docs/icons/javascript.svg" width="48" height="48" alt="JavaScript" title="JavaScript" />
+<img src="docs/icons/html5.svg" width="48" height="48" alt="HTML5" title="HTML5" />
+<img src="docs/icons/css3.svg" width="48" height="48" alt="CSS" title="CSS" />
+
+[![Licença MIT](docs/icons/licenca-mit.svg)](LICENSE)
 
 🇧🇷 Português | [🇺🇸 English](en.md)
 
@@ -134,7 +135,7 @@ Foi usado o Claude (Anthropic) como ferramenta de apoio, principalmente para sug
 
 ### Estrutura
 
-Gerada com o [PyleTree](https://github.com/davi-furtado/pyletree) (`pyletree -git -d -n -i "assets/*"`); os comentários foram acrescentados à mão:
+Gerada com o [PyleTree](https://github.com/davi-furtado/pyletree) (`pyletree -git -d -n -i "assets/*" "docs/icons/*"`); os comentários foram acrescentados à mão:
 
 ```text
 sanduba/
@@ -157,6 +158,8 @@ sanduba/
 │   └── style.css
 ├── docker/
 │   └── banco.local.php
+├── docs/
+│   └── icons/            # imagens deste README e os links delas
 ├── includes/             # partes das páginas e funções
 │   ├── .htaccess
 │   ├── cabecalho.php
