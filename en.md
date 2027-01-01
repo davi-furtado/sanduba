@@ -4,13 +4,12 @@
 
 _Website of a fictional snack bar, with menu, cart and online ordering._
 
-<img src="docs/icons/php.svg" width="48" height="48" alt="PHP" title="PHP" />
-<img src="docs/icons/mysql.svg" width="48" height="48" alt="MySQL" title="MySQL" />
-<img src="docs/icons/bootstrap.svg" width="48" height="48" alt="Bootstrap" title="Bootstrap" />
-<img src="docs/icons/javascript.svg" width="48" height="48" alt="JavaScript" title="JavaScript" />
-<img src="docs/icons/html5.svg" width="48" height="48" alt="HTML5" title="HTML5" />
-<img src="docs/icons/css3.svg" width="48" height="48" alt="CSS" title="CSS" />
-
+![PHP](docs/icons/php.svg)
+![MySQL](docs/icons/mysql.svg)
+![Bootstrap](docs/icons/bootstrap.svg)
+![JavaScript](docs/icons/javascript.svg)
+![HTML5](docs/icons/html5.svg)
+![CSS](docs/icons/css3.svg)
 [![License MIT](docs/icons/license-mit.svg)](LICENSE)
 
 [🇧🇷 Português](README.md) | 🇺🇸 English
