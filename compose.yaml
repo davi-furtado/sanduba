@@ -1,5 +1,6 @@
 # Site e banco para testar no computador: docker compose up --build
 # As senhas são só de demonstração, e o banco não fica acessível fora do Docker.
+
 services:
   site:
     build: .

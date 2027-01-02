@@ -1,23 +1,29 @@
-/* =========================
-   Configurações gerais
-   ========================= */
+/*
+  =========================
+  Configurações gerais
+  =========================
+*/
 
 body {
   min-height: 100vh;
 }
 
-/* =========================
-   Cores da Sanduba Lanches
-   ========================= */
+/*
+  =========================
+  Cores da Sanduba Lanches
+  =========================
+*/
 
 :root {
   --sanduba-amarelo: #ffc107;
   --sanduba-vermelho: #dc3545;
 }
 
-/* =========================
-   Hero
-   ========================= */
+/*
+  =========================
+  Hero
+  =========================
+*/
 
 .hero {
   min-height: 500px;
@@ -35,13 +41,17 @@ body {
   font-weight: 800;
 }
 
-/* =========================
-   Cards
-   ========================= */
+/*
+  =========================
+  Cards
+  =========================
+*/
 
-/* Cantos concêntricos: raio do cartão = raio do que fica dentro + espaço até a borda.
-   Dentro dos cartões ficam campos e botões com o raio padrão (--bs-border-radius, 6px).
-   O espaço é o padding do cartão (1rem) mais a borda (1px): 6 + 16 + 1 = 23px. */
+/*
+  Cantos concêntricos: raio do cartão = raio do que fica dentro + espaço até a borda.
+  Dentro dos cartões ficam campos e botões com o raio padrão (--bs-border-radius, 6px).
+  O espaço é o padding do cartão (1rem) mais a borda (1px): 6 + 16 + 1 = 23px.
+*/
 .card {
   --bs-card-border-radius: calc(
     var(--bs-border-radius) + var(--bs-card-spacer-x) +
@@ -75,17 +85,21 @@ body {
   height: 220px;
 }
 
-/* =========================
-   Mensagens (alertas)
-   ========================= */
+/*
+  =========================
+  Mensagens (alertas)
+  =========================
+*/
 
 #mensagens:not(:has(.alert)) {
   display: none;
 }
 
-/* =========================
-   Footer
-   ========================= */
+/*
+  =========================
+  Footer
+  =========================
+*/
 
 footer {
   border-top: 1px solid var(--bs-border-color);
@@ -100,9 +114,11 @@ footer {
   color: var(--sanduba-amarelo);
 }
 
-/* =========================
-   Responsividade
-   ========================= */
+/*
+  =========================
+  Responsividade
+  =========================
+*/
 
 @media (max-width: 768px) {
   .hero {
