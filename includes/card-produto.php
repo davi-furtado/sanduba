@@ -4,6 +4,7 @@
  * Card de produto.
  * Variável esperada: $produto (array).
  */
+
 $disponivel = $produto['estoque'] > 0;
 
 ?>

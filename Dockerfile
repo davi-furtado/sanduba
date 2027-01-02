@@ -1,5 +1,6 @@
 # Gera os arquivos do Bootstrap com o Node.js e serve o site com PHP e Apache.
 # O banco sobe junto pelo compose.yaml: docker compose up --build
+
 FROM node:26-alpine AS assets
 WORKDIR /app
 COPY package.json package-lock.json ./

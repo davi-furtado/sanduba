@@ -1,5 +1,6 @@
 // Tema claro/escuro compartilhado por todas as páginas.
 // Carregado no <head>: aplica o tema antes da página renderizar.
+
 const html = document.documentElement
 
 const temaSalvo = localStorage.getItem('tema')

@@ -4,6 +4,7 @@
  * Rodapé + scripts compartilhados.
  * Variável opcional: $scripts - JS extras da página (ex.: ['js/pedido.js']).
  */
+
 $scripts ??= [];
 
 ?>

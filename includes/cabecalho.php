@@ -7,6 +7,7 @@
  *   $descricao    - descrição da página (meta description); sem ela, usa o slogan
  *   $paginaAtiva  - chave de MENU para destacar o link
  */
+
 $titulo = isset($titulo) ? $titulo . ' | ' . $nome : $nome;
 $descricao ??= $slogan;
 $paginaAtiva ??= '';
